@@ -18,6 +18,10 @@
     "mcu": "esp32s3",
     "variant": "esp32s3"
   },
+  "frameworks": [
+    "arduino",
+    "espidf"
+  ],
   "name": "T-Deck",
   "upload": {
     "flash_size": "16MB",
