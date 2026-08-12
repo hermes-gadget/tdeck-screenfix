@@ -2,6 +2,11 @@
 
 Standalone screen-fixer firmware for the **LILYGO T-Deck** (ESP32-S3 / ST7789 2.8" IPS panel).
 
+This is **our own firmware** — not a fork or derivative of MeshCore or any other
+firmware project. It is a minimal, self-contained PlatformIO project built around
+the official LilyGO T-Deck references (pin map, board definition) and a standard
+display driver library.
+
 Keeps the display **on 24/7** and cycles through image-retention / burn-in clearing
 patterns forever. Flash it, plug the T-Deck in, leave it running — no interaction needed.
 
@@ -52,25 +57,33 @@ project builds out of the box with no extra setup.
 
 - Use the **main USB-C port** (ESP32-S3 native USB), not the keyboard one.
 - Flash mode defaults to **DIO** in `platformio.ini` — many T-Deck units boot-loop
-  with the stock QIO setting (PSRAM pin conflict). If yours runs QIO fine, remove
-  that override.
+  with QIO flash (PSRAM pin conflict). If your unit runs QIO fine, remove that override.
 - The merged binary lands at `.pio/build/t-deck/firmware.bin` — flash it with
   `pio run -t upload` or any ESP32 flasher.
 
 ## Pin map (T-Deck)
 
+From the official LilyGO T-Deck reference (`TDECK_PINS.h`):
+
 | Signal | GPIO |
 |--------|------|
 | LCD CS | 12 |
 | LCD DC | 11 |
-| LCD BL (backlight) | 42 |
+| LCD backlight | 42 |
 | LCD RST | not connected (software reset) |
-| LCD SCLK | 40 |
-| LCD MOSI | 41 |
+| SPI SCK | 40 |
+| SPI MOSI | 41 |
 | Peripheral power rail | 10 |
 
-Verified against production MeshCore T-Deck builds and the LILYGO T-Deck reference.
+## Attribution & licensing
 
-## License
+- **This project's code and docs** (firmware, build config, README): MIT — see [LICENSE](LICENSE).
+- **Board definition** `boards/t-deck.json`: copied verbatim from the official
+  [Xinyuan-LilyGO/T-Deck](https://github.com/Xinyuan-LilyGO/T-Deck) repository
+  (`boards/T-Deck.json`, © LilyGO).
+- **Pin map**: from the official [Xinyuan-LilyGO/T-Deck](https://github.com/Xinyuan-LilyGO/T-Deck)
+  reference header `examples/LvglArduinoVNC_VGA/TDECK_PINS.h` (© LilyGO).
+- **Display driver**: [Adafruit ST7735 and ST7789 Library](https://github.com/adafruit/Adafruit-ST7735-Library)
+  (+ Adafruit GFX / BusIO dependencies), BSD-3-Clause, © Adafruit Industries.
 
-MIT — see [LICENSE](LICENSE).
+Full details in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

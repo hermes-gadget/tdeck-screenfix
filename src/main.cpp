@@ -5,8 +5,9 @@
  * through burn-in / image-retention clearing patterns forever. Flash it, plug
  * the T-Deck in, and leave it running.
  *
- * Pins (T-Deck, shared SPI bus — verified against production MeshCore builds):
- *   CS 12, DC 11, BL 42, RST not connected (software reset), SCLK 40, MOSI 41
+ * Pins from the official LilyGO T-Deck reference (TDECK_PINS.h):
+ *   TFT_CS 12, TFT_DC 11, TFT_BACKLIGHT 42, SPI_SCK 40, SPI_MOSI 41,
+ *   PERI_POWERON 10 (must be HIGH for the display), RST not connected.
  */
 
 #include <Arduino.h>
